@@ -2,4 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://carrierlabs.org/</loc></url>
   <url><loc>https://carrierlabs.org/apps/</loc></url>
+  <url><loc>https://carrierlabs.org/privacy/</loc></url>
+  <url><loc>https://carrierlabs.org/terms/</loc></url>
+  <url><loc>https://carrierlabs.org/contact/</loc></url>
 </urlset>

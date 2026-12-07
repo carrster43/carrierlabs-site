@@ -131,9 +131,18 @@ def topnav(here, up):
     return '<nav class="topnav" aria-label="Carrier Labs">%s%s</nav>' % (link("Labs", up or "./", "labs"), link("Apps", up + "apps/", "apps"))
 
 
+# Sitewide legal links. apps/endorsed/index.html is on hold and is not rewritten
+# by this change; the next full run of this script would apply this footer there too.
 FOOT = ('<footer class="wrap">&copy; 2026 Carrier Labs LLC, Diamondhead, Mississippi. Part of '
         '<a href="https://carrierventures.org/">Carrier Ventures</a> &middot; '
-        '<a href="https://carrierpress.com/">Carrier Press</a></footer>')
+        '<a href="https://carrierpress.com/">Carrier Press</a> &middot; '
+        '<a href="/privacy/">Privacy</a> &middot; '
+        '<a href="/terms/">Terms</a> &middot; '
+        '<a href="/contact/">Contact</a></footer>')
+BETA_BANNER = ('<p class="beta-banner" role="note">Early access. Books for One is in beta on the web. '
+               'It gives estimates to help you plan, not tax advice, so check the figures with a tax '
+               'professional before you file. We are still checking and improving it. Found a problem? '
+               'Write to <a href="mailto:support@carrierpress.com">support@carrierpress.com</a>.</p>\n')
 
 
 def ext(href):
@@ -164,6 +173,8 @@ def detail(app, prev, nxt):
     b.append('<p class="dt-blurb">%s</p>\n' % app["blurb"])
     if s == "endorsed":
         b.append('<p class="dt-beta">%s</p>\n' % html.escape(ENDORSED_BETA))
+    if s == "soleledger":
+        b.append(BETA_BANNER)
     if app["button"]:
         href, label, small = app["button"]
         if s == "endorsed":
@@ -239,7 +250,9 @@ def main():
     # Only pages that name themselves canonical (2026-11-27): each detail page
     # canonicals to its carrierpress.com app page, and a sitemap URL that points
     # elsewhere tells a search engine two different things about one page.
-    urls = [u for u in ["", "apps/"] + ["apps/%s/" % a["slug"] for a in apps]
+    # privacy/, terms/ and contact/ are canonical on this host. The Permit Path
+    # stub is omitted: it only points people at the Who Serves card.
+    urls = [u for u in ["", "apps/", "privacy/", "terms/", "contact/"] + ["apps/%s/" % a["slug"] for a in apps]
             if 'rel="canonical" href="%s/%s"' % (LABS_URL, u) in (HERE / u / "index.html").read_text()]
     (HERE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n'
