@@ -17,6 +17,8 @@
 .dt-id h1{font-size:clamp(30px,7vw,42px);line-height:1.08;margin:0 0 8px;color:#fff}
 .dt-status{display:inline-block;font:600 13px/1 var(--sans);border:1px solid rgba(255,255,255,.75);border-radius:999px;padding:7px 11px}
 .dt-blurb{font-size:19px;line-height:1.55;margin:0 0 22px;color:#fff;opacity:.95}
+.beta-banner{margin:0 0 20px;padding:14px 16px;border:2px solid #e8c84a;border-radius:12px;background:#fff8e8;color:#151a33;font:600 16px/1.45 var(--sans)}
+.beta-banner a{color:#151a33;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .dt-buy{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
 .dt-btn{display:inline-block;background:#fff;color:var(--accent);text-decoration:none;font:700 17px/1.2 var(--sans);padding:15px 22px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .dt-btn small{display:block;font:500 13px/1.35 var(--sans);color:#4a4a4a;margin-top:4px}

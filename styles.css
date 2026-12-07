@@ -16,6 +16,12 @@ ul.plain{padding-left:20px;color:var(--soft)}ul.plain li{margin:4px 0}
 h3{font:600 14px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:32px 0 8px}
 footer{border-top:1px solid var(--line);margin-top:48px;padding:20px 0 40px;font:14px/1.5 var(--sans);color:var(--muted)}
 footer a{color:inherit}
+.legal h1{font-size:clamp(32px,6vw,44px)}
+.legal h2{font:600 22px/1.3 var(--serif);margin:28px 0 8px;color:var(--ink)}
+.legal p,.legal li{color:var(--soft)}
+.legal ul{margin:0 0 16px;padding-left:20px}
+.legal a{color:var(--ink);text-decoration-color:var(--gold);text-underline-offset:3px}
+.moved{margin:8px 0 0}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:0 0 44px}
 .btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font:600 16px/1 var(--sans);padding:15px 24px;border-radius:999px}
 .btn:hover,.btn:focus-visible{background:var(--gold);color:#151a33}
