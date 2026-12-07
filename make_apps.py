@@ -140,6 +140,18 @@ def ext(href):
     return ' target="_blank" rel="noopener"' if not href.startswith(PRESS_URL) else ""
 
 
+# Labs Endorsed wording (2026-12-07). make_apps.py copies the Press hero, and
+# that page does not carry this notice or this button label. Keep both here so
+# a later rerun does not drop them. Prices, the buy link, and the other links
+# stay whatever Press already published.
+ENDORSED_BETA = (
+    "Paid web beta. Endorsed is study help, not the official exam, and it does not "
+    "guarantee a pass. What works today: 19 packs, 828 practice questions with a "
+    "source under every answer, and a pre-trip checklist. We are still expanding "
+    "and checking the questions. Problems: support@carrierpress.com."
+)
+
+
 def detail(app, prev, nxt):
     s, n = app["slug"], html.escape(app["name"])
     full = "%s/apps/%s/" % (PRESS_URL, s)
@@ -150,8 +162,12 @@ def detail(app, prev, nxt):
              '<div><h1>%s</h1><span class="dt-status">%s</span></div></div>\n'
              % (s, n, html.escape(app["status"])))
     b.append('<p class="dt-blurb">%s</p>\n' % app["blurb"])
+    if s == "endorsed":
+        b.append('<p class="dt-beta">%s</p>\n' % html.escape(ENDORSED_BETA))
     if app["button"]:
         href, label, small = app["button"]
+        if s == "endorsed":
+            label = "Get beta access"
         b.append('<div class="dt-buy"><a class="dt-btn" href="%s"%s>%s<small>%s</small></a>'
                  % (html.escape(href), ext(href), label, small))
     else:
